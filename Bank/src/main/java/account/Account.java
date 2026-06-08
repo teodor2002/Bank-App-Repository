@@ -2,8 +2,6 @@ package account;
 
 import bank.Bank;
 import bank.BankOperations;
-import rest.model.AccountDTO;
-import user.User;
 
 import java.util.UUID;
 
@@ -20,13 +18,6 @@ public class Account {
         this.accountID = accountID;
         this.bank = bank;
         this.accountDetails = accountDetails;
-    }
-
-    public Account(AccountDTO dto, Bank bank){
-        this.userID=dto.getUserID();
-        this.accountID=dto.getAccountID();
-        this.accountDetails=dto.getAccountDetails();
-        this.bank=bank;
     }
 
     public Account() {

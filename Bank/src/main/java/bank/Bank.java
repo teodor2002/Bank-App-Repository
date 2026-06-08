@@ -13,7 +13,7 @@ public class Bank {
     public Bank(String name, BankRules rules) {
         this.name = name;
         this.rules = rules;
-        bankVirtualDB = new BankVirtualDB(this, "http://localhost:8080");
+        bankVirtualDB = new BankVirtualDB(this, "http://localhost:8081");
         bankOperations = new BankOperations(this);
         bankRegistrations = new BankRegistrations(this);
     }

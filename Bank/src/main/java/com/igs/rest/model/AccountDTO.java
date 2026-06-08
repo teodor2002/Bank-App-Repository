@@ -1,24 +1,18 @@
-package rest.model;
+package com.igs.rest.model;
 
+import account.Account;
 import account.AccountDetails;
-import jakarta.persistence.Embedded;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
 
 import java.util.UUID;
 
-@Entity
 public class AccountDTO {
     private UUID userID;
-    @Id
     private UUID accountID;
-    @Embedded
     private AccountDetails accountDetails;
 
     // Constructor
-    public AccountDTO(UUID userID, UUID accountID, AccountDetails accountDetails) {
+    public AccountDTO(UUID userID, AccountDetails accountDetails) {
         this.userID = userID;
-        this.accountID = accountID;
         this.accountDetails = accountDetails;
     }
 

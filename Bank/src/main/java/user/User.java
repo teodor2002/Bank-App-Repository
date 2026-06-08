@@ -1,7 +1,5 @@
 package user;
 
-import rest.model.UserDTO;
-
 import java.util.UUID;
 
 public class User {
@@ -9,14 +7,8 @@ public class User {
     private UserDetails userDetails;
 
     // Constructor
-    public User(UUID userID, UserDetails userDetails) {
-        this.userID = userID;
+    public User(UserDetails userDetails) {
         this.userDetails = userDetails;
-    }
-
-    public User(UserDTO userDTO){
-        this.userID = userDTO.getUserID();
-        this.userDetails = userDTO.getUserDetails();
     }
 
     public User() {

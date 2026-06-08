@@ -1,8 +1,6 @@
-package rest.model;
+package com.igs.BankDB.rest.model;
 
-import account.Account;
-import account.AccountDetails;
-
+import com.igs.BankDB.account.AccountDetails;
 import java.util.UUID;
 
 public class AccountDTO {
@@ -15,12 +13,6 @@ public class AccountDTO {
         this.userID = userID;
         this.accountID = accountID;
         this.accountDetails = accountDetails;
-    }
-
-    public AccountDTO(Account account){
-        this.userID=account.getUserID();
-        this.accountID=account.getAccountID();
-        this.accountDetails=account.getAccountDetails();
     }
 
     public AccountDTO() {

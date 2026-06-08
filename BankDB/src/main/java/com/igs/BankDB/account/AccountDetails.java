@@ -1,4 +1,4 @@
-package account;
+package com.igs.BankDB.account;
 
 import java.util.Currency;
 

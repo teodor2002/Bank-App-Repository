@@ -1,8 +1,9 @@
-package user;
+package com.igs.BankDB.user;
 
 import java.time.LocalDate;
 
 public class UserDetails {
+    private String cnp;
     private String name;
     private String address;
     private LocalDate birthday;
@@ -10,7 +11,8 @@ public class UserDetails {
     private String email;
 
     // Constructor
-    public UserDetails(String name, String address, LocalDate birthday, String phoneNumber, String email) {
+    public UserDetails(String cnp, String name, String address, LocalDate birthday, String phoneNumber, String email) {
+        this.cnp = cnp;
         this.name = name;
         this.address = address;
         this.birthday = birthday;
@@ -22,6 +24,10 @@ public class UserDetails {
     }
 
     // Getters
+    public String getCnp() {
+        return cnp;
+    }
+
     public String getName() {
         return name;
     }
@@ -43,6 +49,10 @@ public class UserDetails {
     }
 
     // Setters
+    public void setCnp(String cnp) {
+        this.cnp = cnp;
+    }
+
     public void setName(String name) {
         this.name = name;
     }

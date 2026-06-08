@@ -1,10 +1,12 @@
 package bank;
 
 import account.Account;
-import rest.model.AccountDTO;
-import rest.model.UserDTO;
-import rest.provider.AccountREST;
-import rest.provider.UserREST;
+import com.igs.rest.mapper.AccountMapper;
+import com.igs.rest.mapper.UserMapper;
+import com.igs.rest.model.AccountDTO;
+import com.igs.rest.model.UserDTO;
+import com.igs.rest.provider.AccountREST;
+import com.igs.rest.provider.UserREST;
 import user.User;
 
 import java.util.ArrayList;
@@ -46,7 +48,7 @@ public class BankVirtualDB {
         List<User> users = new ArrayList<>();
 
         for (UserDTO fetchedDTO : fetchedDTOs) {
-            users.add(new User(fetchedDTO));
+            users.add(UserMapper.toUser(fetchedDTO));
         }
 
         return users;
@@ -54,31 +56,23 @@ public class BankVirtualDB {
 
     public User getUser(UUID userID) {
         UserDTO fetchedDTO = userREST.getUser(userID);
-        User user = new User(fetchedDTO);
-
-        return user;
+        return UserMapper.toUser(fetchedDTO);
     }
 
     public User getUser(String cnp) {
         UserDTO fetchedDTO = userREST.getUserByCnp(cnp);
-        User user = new User(fetchedDTO);
-
-        return user;
+        return UserMapper.toUser(fetchedDTO);
     }
 
     // User updaters
     public User createUser(User newUser) {
-        UserDTO receivedDTO = userREST.createUser(new UserDTO(newUser));
-        User user = new User(receivedDTO);
-
-        return user;
+        UserDTO receivedDTO = userREST.createUser(UserMapper.toDTO(newUser));
+        return UserMapper.toUser(receivedDTO);
     }
 
     public User updateUser(User userToUpdate) {
-        UserDTO receivedDTO = userREST.updateUser(new UserDTO(userToUpdate));
-        User user = new User(receivedDTO);
-
-        return user;
+        UserDTO receivedDTO = userREST.updateUser(UserMapper.toDTO(userToUpdate));
+        return UserMapper.toUser(receivedDTO);
     }
 
     public void deleteUser(User userToDelete) {
@@ -94,7 +88,7 @@ public class BankVirtualDB {
         List<Account> accounts = new ArrayList<>();
 
         for (AccountDTO fetchedAccount : fetchedAccounts) {
-            accounts.add(new Account(fetchedAccount, bank));
+            accounts.add(AccountMapper.toAccount(fetchedAccount, bank));
         }
 
         return accounts;
@@ -105,7 +99,7 @@ public class BankVirtualDB {
         List<Account> accounts = new ArrayList<>();
 
         for (AccountDTO fetchedAccount : fetchedAccounts) {
-            accounts.add(new Account(fetchedAccount, bank));
+            accounts.add(AccountMapper.toAccount(fetchedAccount, bank));
         }
 
         return accounts;
@@ -113,24 +107,18 @@ public class BankVirtualDB {
 
     public Account getAccount(UUID accountID) {
         AccountDTO fetchedAccount = accountREST.getAccountByID(accountID);
-        Account account = new Account(fetchedAccount, bank);
-
-        return account;
+        return AccountMapper.toAccount(fetchedAccount, bank);
     }
 
     // Account updaters
     public Account createAccount(Account newAccount) {
-        AccountDTO receivedDTO = accountREST.createAccount(new AccountDTO(newAccount));
-        Account account = new Account(receivedDTO, bank);
-
-        return account;
+        AccountDTO receivedDTO = accountREST.createAccount(AccountMapper.toDTO(newAccount));
+        return AccountMapper.toAccount(receivedDTO, bank);
     }
 
     public Account updateAccount(Account accountToUpdate) {
-        AccountDTO receivedDTO = accountREST.updateAccount(new AccountDTO(accountToUpdate));
-        Account account = new Account(receivedDTO, bank);
-
-        return account;
+        AccountDTO receivedDTO = accountREST.updateAccount(AccountMapper.toDTO(accountToUpdate));
+        return AccountMapper.toAccount(receivedDTO, bank);
     }
 
     public void deleteAccount(Account accountToDelete) {

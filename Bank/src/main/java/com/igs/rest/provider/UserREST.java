@@ -1,6 +1,6 @@
-package rest.provider;
+package com.igs.rest.provider;
 
-import rest.model.UserDTO;
+import com.igs.rest.model.UserDTO;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 
@@ -36,8 +36,14 @@ public class UserREST {
             HttpResponse<String> response =
                     client.send(request, HttpResponse.BodyHandlers.ofString());
 
+            if (response.statusCode() == 404) {
+                return null;
+            }
+
             if (response.statusCode() != 200) {
-                throw new RuntimeException("Failed to fetch user. Status: " + response.statusCode());
+                throw new RuntimeException("Failed to fetch user. Status: " + response.statusCode()
+                        + "\nBody: " + response.body()
+                );
             }
 
             return mapper.readValue(
@@ -61,9 +67,14 @@ public class UserREST {
             HttpResponse<String> response =
                     client.send(request, HttpResponse.BodyHandlers.ofString());
 
+            if (response.statusCode() == 404) {
+                return null;
+            }
+
             if (response.statusCode() != 200) {
                 throw new RuntimeException(
                         "Failed to fetch user by CNP. Status: " + response.statusCode()
+                                + "\nBody: " + response.body()
                 );
             }
 
@@ -86,6 +97,10 @@ public class UserREST {
                     .build();
 
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+            if (response.statusCode() == 404) {
+                return null;
+            }
 
             if (response.statusCode() != 200) {
                 throw new RuntimeException("Failed to fetch users. Status: " + response.statusCode());
@@ -119,6 +134,7 @@ public class UserREST {
             if (response.statusCode() != 201 && response.statusCode() != 200) {
                 throw new RuntimeException(
                         "Failed to create user. Status: " + response.statusCode()
+                                + "\nBody: " + response.body()
                 );
             }
 
@@ -146,6 +162,7 @@ public class UserREST {
             if (response.statusCode() != 200) {
                 throw new RuntimeException(
                         "Failed to update user. Status: " + response.statusCode()
+                                + "\nBody: " + response.body()
                 );
             }
 
@@ -171,6 +188,7 @@ public class UserREST {
                     response.statusCode() != 204) {
                 throw new RuntimeException(
                         "Failed to delete user. Status: " + response.statusCode()
+                                + "\nBody: " + response.body()
                 );
             }
 

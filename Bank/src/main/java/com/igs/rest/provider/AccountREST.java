@@ -1,6 +1,6 @@
-package rest.provider;
+package com.igs.rest.provider;
 
-import rest.model.AccountDTO;
+import com.igs.rest.model.AccountDTO;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 
@@ -35,9 +35,14 @@ public class AccountREST {
             HttpResponse<String> response =
                     client.send(request, HttpResponse.BodyHandlers.ofString());
 
+            if (response.statusCode() == 404) {
+                return null;
+            }
+
             if (response.statusCode() != 200) {
                 throw new RuntimeException(
                         "Failed to fetch account. Status: " + response.statusCode()
+                                + "\nBody: " + response.body()
                 );
             }
 
@@ -51,16 +56,21 @@ public class AccountREST {
     public List<AccountDTO> getAccountsByUserID(UUID userID) {
         try {
             HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(baseUrl + "/users/" + userID + "/accounts"))
+                    .uri(URI.create(baseUrl + "/accounts?userID=" + userID))
                     .GET()
                     .build();
 
             HttpResponse<String> response =
                     client.send(request, HttpResponse.BodyHandlers.ofString());
 
+            if (response.statusCode() == 404) {
+                return List.of();
+            }
+
             if (response.statusCode() != 200) {
                 throw new RuntimeException(
                         "Failed to fetch user accounts. Status: " + response.statusCode()
+                                + "\nBody: " + response.body()
                 );
             }
 
@@ -84,9 +94,14 @@ public class AccountREST {
             HttpResponse<String> response =
                     client.send(request, HttpResponse.BodyHandlers.ofString());
 
+            if (response.statusCode() == 404) {
+                return null;
+            }
+
             if (response.statusCode() != 200) {
                 throw new RuntimeException(
                         "Failed to fetch accounts. Status: " + response.statusCode()
+                                + "\nBody: " + response.body()
                 );
             }
 
@@ -118,6 +133,7 @@ public class AccountREST {
                     response.statusCode() != 200) {
                 throw new RuntimeException(
                         "Failed to create account. Status: " + response.statusCode()
+                                + "\nBody: " + response.body()
                 );
             }
 
@@ -148,6 +164,7 @@ public class AccountREST {
             if (response.statusCode() != 200) {
                 throw new RuntimeException(
                         "Failed to update account. Status: " + response.statusCode()
+                                + "\nBody: " + response.body()
                 );
             }
 
@@ -176,6 +193,7 @@ public class AccountREST {
                     response.statusCode() != 204) {
                 throw new RuntimeException(
                         "Failed to delete account. Status: " + response.statusCode()
+                                + "\nBody: " + response.body()
                 );
             }
 

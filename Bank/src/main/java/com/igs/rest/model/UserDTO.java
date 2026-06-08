@@ -1,16 +1,11 @@
-package rest.model;
+package com.igs.rest.model;
 
-import jakarta.persistence.Embedded;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
+import user.User;
 import user.UserDetails;
 import java.util.UUID;
 
-@Entity
 public class UserDTO {
-    @Id
     private UUID userID;
-    @Embedded
     private UserDetails userDetails;
 
     // Constructor
@@ -29,5 +24,14 @@ public class UserDTO {
 
     public UserDetails getUserDetails() {
         return userDetails;
+    }
+
+    // Setters
+    public void setUserID(UUID userID) {
+        this.userID = userID;
+    }
+
+    public void setUserDetails(UserDetails userDetails) {
+        this.userDetails = userDetails;
     }
 }

@@ -34,7 +34,7 @@ public class BankRegistrations {
         if (!canRegister(details))
             return null;
 
-        return bank.getBankVirtualDB().createUser(new User(null, details));
+        return bank.getBankVirtualDB().createUser(new User(details));
     }
 
     public User updateUser(User user) {
